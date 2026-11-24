@@ -1,5 +1,7 @@
 require 'yaml'
 
+RUBY_VERSION = '4.0.10'
+
 Config = Data.define(
   :git_name,
   :git_email,
@@ -29,7 +31,7 @@ class Config
         github_token: yaml['github']['token'],
         machine_memory: yaml['machine']['memory'],
         machine_cpus: yaml['machine']['cpus'],
-        ruby_version: [4, 0, 6]
+        ruby_version: RUBY_VERSION.split('.')
       )
     end
   end
