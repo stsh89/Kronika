@@ -1,5 +1,4 @@
 import { Webhook } from "./web/webhook";
-import { env } from "cloudflare:workers";
 
 export default {
   async fetch(request: Request, _env, ctx: ExecutionContext): Promise<Response> {
@@ -18,13 +17,9 @@ export default {
         console.error(error);
       }
 
-      return new Response(null, {
-        status: 200,
-      });
+      return new Response(null, { status: 200 });
     }
 
-    return new Response(`Hello ${env.WORLD}!`, {
-      status: 200,
-    });
+    return new Response(null, { status: 404 });
   },
 } satisfies ExportedHandler;
