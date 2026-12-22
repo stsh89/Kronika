@@ -4,6 +4,8 @@ import { env } from "cloudflare:workers";
 
 const webhookEnv = {
   TELEGRAM_WEBHOOK_SECRET_TOKEN: env.TELEGRAM_WEBHOOK_SECRET_TOKEN,
+  TELEGRAM_BOT_TOKEN: env.TELEGRAM_BOT_TOKEN,
+  GEO_NAMES_USERNAME: env.GEO_NAMES_USERNAME,
 };
 
 export class Webhook {

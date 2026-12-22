@@ -13,10 +13,9 @@ export default defineConfig({
       issues: { enabled: true },
     },
     env: {
-      WORLD: bindings.text("World"),
-      TELEGRAM_BOT_TOKEN: bindings.text(""),
-      GEO_NAMES_USERNAME: bindings.text(""),
-      TELEGRAM_WEBHOOK_SECRET_TOKEN: bindings.text(""),
+      TELEGRAM_BOT_TOKEN: bindings.secret(),
+      GEO_NAMES_USERNAME: bindings.secret(),
+      TELEGRAM_WEBHOOK_SECRET_TOKEN: bindings.secret(),
     },
   },
 });
