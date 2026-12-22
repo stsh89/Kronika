@@ -6,3 +6,23 @@ args = ["exec", "ruby-lsp"]
 name = "ruby"
 language-servers = ["ruby-lsp"]
 auto-format = true
+
+[language-server.tsc]
+command = "./node_modules/typescript/bin/tsc"
+args = ["--lsp", "--stdio"]
+
+[language-server.tsc.config]
+format.enabled = false
+inlayHints.enumMemberValues.enabled = true
+inlayHints.functionLikeReturnTypes.enabled = true
+inlayHints.parameterTypes.enabled = true
+inlayHints.parameterNames.enabled = "all"
+inlayHints.propertyDeclarationTypes.enabled = true
+inlayHints.variableTypes.enabled = true
+tsc = { path = "../node_modules/typescript/bin/tsc" }
+
+[[language]]
+name = "typescript"
+language-servers = ["tsc"]
+formatter = { command = "./node_modules/vite-plus/bin/vp", args = ["fmt", "--stdin-filepath", "file.ts"] }
+auto-format = true
