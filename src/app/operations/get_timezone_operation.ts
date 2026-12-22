@@ -1,9 +1,13 @@
 class Timezone {
   name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
 }
 
 interface GetTimezone {
-  getTimezone: (accessKey) => Timezone;
+  getTimezone: (accessKey: string) => Timezone;
 }
 
 class GetTimezoneOperation {
