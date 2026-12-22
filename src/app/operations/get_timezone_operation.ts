@@ -9,8 +9,8 @@ export interface GetTimezone {
 export class GetTimezoneOperation {
   repo: GetTimezone;
 
-  constructor(repo: GetTimezone) {
-    this.repo = repo;
+  constructor(attrs: { repo: GetTimezone }) {
+    this.repo = attrs.repo;
   }
 
   async execute(userID: string): Promise<void> {

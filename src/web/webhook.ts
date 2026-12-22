@@ -1,5 +1,10 @@
 import { GetTimezoneOperation } from "../app/operations/get_timezone_operation";
 import { Repo } from "../clients/repo";
+import { env } from "cloudflare:workers";
+
+const webhookEnv = {
+  TELEGRAM_WEBHOOK_SECRET_TOKEN: env.TELEGRAM_WEBHOOK_SECRET_TOKEN,
+};
 
 export class Webhook {
   private payload: Payload;
@@ -13,10 +18,11 @@ export class Webhook {
 
     switch (command) {
       case Command.GetTimezoneCommand: {
-        const repo = new Repo();
-        const operation = new GetTimezoneOperation(repo);
+        const operation = new GetTimezoneOperation({
+          repo: this.repo(),
+        });
 
-        await operation.execute(this.payload.message.from.id);
+        await operation.execute(this.userID());
 
         break;
       }
@@ -27,7 +33,21 @@ export class Webhook {
   }
 
   static async fromRequest(request: Request): Promise<Webhook> {
+    const got = request.headers.get("x-telegram-bot-api-secret-token");
+    const want = webhookEnv.TELEGRAM_WEBHOOK_SECRET_TOKEN;
+
+    if (!want) {
+      throw new Error(
+        "Webhook configuration error: TELEGRAM_WEBHOOK_SECRET_TOKEN environment variable is not set",
+      );
+    }
+
+    if (got !== want) {
+      throw new Error("Unauthenticated webhook request");
+    }
+
     const payload = await request.json<Payload>();
+
     return new Webhook(payload);
   }
 
@@ -39,6 +59,14 @@ export class Webhook {
     }
 
     return Command.Missing;
+  }
+
+  private userID(): string {
+    return this.payload.message.from.id;
+  }
+
+  private repo(): Repo {
+    return new Repo();
   }
 }
 
