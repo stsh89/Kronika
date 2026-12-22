@@ -3,6 +3,9 @@ import { cloudflare } from "@cloudflare/vite-plugin";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
+  fmt: {
+    ignorePatterns: [],
+  },
   plugins: [cloudflare()],
   lint: {
     extends: [workersLint],

@@ -8,8 +8,8 @@ language-servers = ["ruby-lsp"]
 auto-format = true
 
 [language-server.tsc]
-command = "./node_modules/typescript/bin/tsc"
-args = ["--lsp", "--stdio"]
+command = "npx"
+args = ["tsc", "--lsp", "--stdio"]
 
 [language-server.tsc.config]
 format.enabled = false
@@ -19,10 +19,9 @@ inlayHints.parameterTypes.enabled = true
 inlayHints.parameterNames.enabled = "all"
 inlayHints.propertyDeclarationTypes.enabled = true
 inlayHints.variableTypes.enabled = true
-tsc = { path = "../node_modules/typescript/bin/tsc" }
 
 [[language]]
 name = "typescript"
 language-servers = ["tsc"]
-formatter = { command = "./node_modules/vite-plus/bin/vp", args = ["fmt", "--stdin-filepath", "file.ts"] }
+formatter = { command = "npx", args = ["vp", "fmt", "--stdin-filepath", "%{buffer_name}"] }
 auto-format = true
