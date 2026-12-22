@@ -1,19 +1,21 @@
-class Timezone {
-  name: string;
-
-  constructor(name: string) {
-    this.name = name;
-  }
+export interface Timezone {
+  id: string;
 }
 
-interface GetTimezone {
-  getTimezone: (accessKey: string) => Timezone;
+export interface GetTimezone {
+  getTimezone: (userID: string) => Promise<Timezone | null>;
 }
 
-class GetTimezoneOperation {
+export class GetTimezoneOperation {
   repo: GetTimezone;
 
   constructor(repo: GetTimezone) {
     this.repo = repo;
+  }
+
+  async execute(userID: string): Promise<void> {
+    const timezone = await this.repo.getTimezone(userID);
+
+    console.log(timezone);
   }
 }
