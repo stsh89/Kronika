@@ -73,10 +73,10 @@ If Alice no longer wants to trigger Kronika local time message:
 
 This project is powered by the following excellent free-tier services:
 
-| Service                               | Purpose                    | Description                                        |
-| :------------------------------------ | :------------------------- | :------------------------------------------------- |
-| [Upstash](https://upstash.com/)       | Persist user time zone     | Serverless Data Platform powering backend storage. |
-| [Render](https://render.com/)         | Hosting / Deployment       | The cloud platform hosting bot server.             |
-| [GeoNames](https://www.geonames.org/) | Find time zone by location | Provides the database for location-based lookups.  |
+| Service                                                             | Purpose                    | Description                                       |
+| :------------------------------------------------------------------ | :------------------------- | :------------------------------------------------ |
+| [Upstash](https://www.cloudflare.com/products/kv/)                  | Persist user time zone     | The cloud service powering backend storage.       |
+| [Cloudflare Workers ](https://www.cloudflare.com/products/workers/) | Hosting / Deployment       | The cloud platform hosting bot server.            |
+| [GeoNames](https://www.geonames.org/)                               | Find time zone by location | Provides the database for location-based lookups. |
 
 _Note: This project uses geographical data from GeoNames, which is licensed under a [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/)._
