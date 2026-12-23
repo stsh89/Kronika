@@ -13,6 +13,7 @@ export default defineConfig({
       issues: { enabled: true },
     },
     env: {
+      KV: bindings.kv({ id: "3a9a303276984161ab94f242c6840773" }),
       TELEGRAM_BOT_TOKEN: bindings.secret(),
       GEO_NAMES_USERNAME: bindings.secret(),
       TELEGRAM_WEBHOOK_SECRET_TOKEN: bindings.secret(),

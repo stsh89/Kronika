@@ -1,7 +1,14 @@
 import type { GetTimezone, Timezone } from "../app/operations/get_timezone_operation";
+import { env } from "cloudflare:workers";
 
 export class Repo implements GetTimezone {
   async getTimezone(userID: string): Promise<Timezone | null> {
-    return null;
+    const timezoneID = (await env.KV.get(key(userID))) || "";
+
+    return { id: timezoneID };
   }
+}
+
+function key(userID: string): string {
+  return `kronika:telegram:user:${userID}:timezone`;
 }

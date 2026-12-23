@@ -1,6 +1,8 @@
 import { GetTimezoneOperation } from "../app/operations/get_timezone_operation";
 import { Repo } from "../clients/repo";
+import { Chat } from "../clients/chat";
 import { env } from "cloudflare:workers";
+import type { Payload } from "./webhook_payload";
 
 const webhookEnv = {
   TELEGRAM_WEBHOOK_SECRET_TOKEN: env.TELEGRAM_WEBHOOK_SECRET_TOKEN,
@@ -10,9 +12,13 @@ const webhookEnv = {
 
 export class Webhook {
   private payload: Payload;
+  private repo: Repo;
+  private chat: Chat;
 
   private constructor(payload: Payload) {
     this.payload = payload;
+    this.repo = new Repo();
+    this.chat = new Chat();
   }
 
   async handle() {
@@ -21,10 +27,11 @@ export class Webhook {
     switch (command) {
       case Command.GetTimezoneCommand: {
         const operation = new GetTimezoneOperation({
-          repo: this.repo(),
+          repo: this.repo,
+          chat: this.chat,
         });
 
-        await operation.execute(this.userID());
+        await operation.execute({ userID: this.userID(), chatID: this.chatID() });
 
         break;
       }
@@ -67,37 +74,12 @@ export class Webhook {
     return this.payload.message.from.id;
   }
 
-  private repo(): Repo {
-    return new Repo();
+  private chatID(): string {
+    return this.payload.message.chat.id;
   }
 }
 
 enum Command {
   GetTimezoneCommand,
   Missing,
-}
-
-interface Payload {
-  message: Message;
-}
-
-interface Message {
-  from: User;
-  chat: Chat;
-  text: string;
-  location?: Location;
-}
-
-interface Location {
-  latitude: number;
-  longitude: number;
-}
-
-interface User {
-  id: string;
-}
-
-interface Chat {
-  id: string;
-  type: string;
 }
