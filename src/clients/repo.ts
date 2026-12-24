@@ -3,9 +3,9 @@ import { env } from "cloudflare:workers";
 
 export class Repo implements GetTimezone {
   async getTimezone(userID: string): Promise<Timezone | null> {
-    const timezoneID = (await env.KV.get(key(userID))) || "";
+    const timezoneID = await env.KV.get(key(userID));
 
-    return { id: timezoneID };
+    return timezoneID ? { id: timezoneID } : null;
   }
 }
 
