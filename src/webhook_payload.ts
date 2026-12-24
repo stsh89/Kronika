@@ -1,4 +1,4 @@
-export interface Payload {
+export interface WebhookPayload {
   message: Message;
 }
 

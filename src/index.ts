@@ -1,4 +1,4 @@
-import { Webhook } from "./web/webhook";
+import { Webhook } from "./webhook";
 
 export default {
   async fetch(request: Request, _env, ctx: ExecutionContext): Promise<Response> {

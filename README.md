@@ -75,7 +75,7 @@ This project is powered by the following excellent free-tier services:
 
 | Service                                                             | Purpose                    | Description                                       |
 | :------------------------------------------------------------------ | :------------------------- | :------------------------------------------------ |
-| [Upstash](https://www.cloudflare.com/products/kv/)                  | Persist user time zone     | The cloud service powering backend storage.       |
+| [Cloudflare Workers KV](https://www.cloudflare.com/products/kv/)    | Persist user time zone     | The cloud service powering backend storage.       |
 | [Cloudflare Workers ](https://www.cloudflare.com/products/workers/) | Hosting / Deployment       | The cloud platform hosting bot server.            |
 | [GeoNames](https://www.geonames.org/)                               | Find time zone by location | Provides the database for location-based lookups. |
 

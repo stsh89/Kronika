@@ -1,21 +1,16 @@
-import { GetTimezoneOperation } from "../app/operations/get_timezone_operation";
-import { Repo } from "../clients/repo";
-import { Chat } from "../clients/chat";
-import { env } from "cloudflare:workers";
-import type { Payload } from "./webhook_payload";
+import { GetTimezoneOperation } from "./app/operations/get_timezone_operation";
+import { Repo } from "./clients/repo";
+import { Chat } from "./clients/chat";
+import type { WebhookPayload } from "./webhook_payload";
 
-const webhookEnv = {
-  TELEGRAM_WEBHOOK_SECRET_TOKEN: env.TELEGRAM_WEBHOOK_SECRET_TOKEN,
-  TELEGRAM_BOT_TOKEN: env.TELEGRAM_BOT_TOKEN,
-  GEO_NAMES_USERNAME: env.GEO_NAMES_USERNAME,
-};
+import { env } from "cloudflare:workers";
 
 export class Webhook {
-  private payload: Payload;
+  private payload: WebhookPayload;
   private repo: Repo;
   private chat: Chat;
 
-  private constructor(payload: Payload) {
+  private constructor(payload: WebhookPayload) {
     this.payload = payload;
     this.repo = new Repo();
     this.chat = new Chat();
@@ -43,7 +38,7 @@ export class Webhook {
 
   static async fromRequest(request: Request): Promise<Webhook> {
     const got = request.headers.get("x-telegram-bot-api-secret-token");
-    const want = webhookEnv.TELEGRAM_WEBHOOK_SECRET_TOKEN;
+    const want = env.TELEGRAM_WEBHOOK_SECRET_TOKEN;
 
     if (!want) {
       throw new Error(
@@ -55,7 +50,7 @@ export class Webhook {
       throw new Error("Unauthenticated webhook request");
     }
 
-    const payload = await request.json<Payload>();
+    const payload = await request.json<WebhookPayload>();
 
     return new Webhook(payload);
   }
