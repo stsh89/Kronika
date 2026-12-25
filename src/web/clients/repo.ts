@@ -1,9 +1,17 @@
 import type { DeleteTimezone } from "../../app/operations/unset_timezone_operation";
-import type { GetTimezone, Timezone } from "../../app/operations/get_timezone_operation";
+import type { GetTimezone } from "../../app/operations/get_timezone_operation";
+import type { SaveTimezone } from "../../app/operations/save_timezone_operation";
+import type { Timezone } from "../../app/operations";
 
 import { env } from "cloudflare:workers";
 
-export class Repo implements GetTimezone, DeleteTimezone {
+export class Repo implements GetTimezone, DeleteTimezone, SaveTimezone {
+  async deleteTimezone(userID: string): Promise<void> {
+    const key = getKey(userID);
+
+    await env.KV.delete(key);
+  }
+
   async getTimezone(userID: string): Promise<Timezone | null> {
     const key = getKey(userID);
     const timezoneID = await env.KV.get(key);
@@ -11,10 +19,10 @@ export class Repo implements GetTimezone, DeleteTimezone {
     return timezoneID ? { id: timezoneID } : null;
   }
 
-  async deleteTimezone(userID: string): Promise<void> {
+  async saveTimezone(userID: string, timezone: Timezone): Promise<void> {
     const key = getKey(userID);
 
-    await env.KV.delete(key);
+    await env.KV.put(key, timezone.id);
   }
 }
 
