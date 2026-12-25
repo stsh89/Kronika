@@ -107,6 +107,10 @@ type Command =
   | { type: "UnknownCommand" };
 
 function command(payload: WebhookPayload): Command {
+  if (!payload.message.text) {
+    return { type: "UnknownCommand" };
+  }
+
   const text = payload.message.text.trim();
 
   if (/^\/get/.test(text)) {
