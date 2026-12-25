@@ -1,10 +1,12 @@
-import type { WebhookPayload } from "./webhook_payload";
+import { DateTime } from "luxon";
 
+import type { WebhookPayload } from "./webhook_payload";
+import { ConvertTimeOperation } from "../app/operations/convert_time_operation";
 import { GetTimezoneOperation } from "../app/operations/get_timezone_operation";
+import { SaveTimezoneOperation } from "../app/operations/save_timezone_operation";
 import { UnsetTimezoneOperation } from "../app/operations/unset_timezone_operation";
 import { Chat } from "./clients/chat";
 import { Repo } from "./clients/repo";
-import { SaveTimezoneOperation } from "../app/operations/save_timezone_operation";
 
 export class WebhookCommand {
   private command: Command;
@@ -63,6 +65,22 @@ export class WebhookCommand {
         break;
       }
 
+      case "ConvertTimeCommand": {
+        const operation = new ConvertTimeOperation({
+          repo: this.repo,
+          chat: this.chat,
+        });
+
+        await operation.execute({
+          userID: this.command.userID,
+          chatID: this.command.chatID,
+          hour: this.command.hour,
+          minutes: this.command.minutes,
+        });
+
+        break;
+      }
+
       case "UnknownCommand":
         break;
     }
@@ -78,6 +96,13 @@ type Command =
       userID: string;
       chatType: string;
       timezoneID?: string;
+    }
+  | {
+      type: "ConvertTimeCommand";
+      chatID: string;
+      userID: string;
+      hour: number;
+      minutes: number;
     }
   | { type: "UnknownCommand" };
 
@@ -110,5 +135,27 @@ function command(payload: WebhookPayload): Command {
     };
   }
 
+  const time_match = text.match(/(\d{1,2}:\d{2})/);
+
+  if (time_match) {
+    const time = tryParseTime(time_match[1]);
+
+    if (!time.isValid) {
+      return { type: "UnknownCommand" };
+    }
+
+    return {
+      type: "ConvertTimeCommand",
+      chatID: payload.message.chat.id,
+      userID: payload.message.from.id,
+      hour: time.hour,
+      minutes: time.minute,
+    };
+  }
+
   return { type: "UnknownCommand" };
+}
+
+function tryParseTime(time_str: string): DateTime {
+  return DateTime.fromISO(time_str.padStart(5, "0"));
 }

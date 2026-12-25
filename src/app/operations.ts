@@ -13,3 +13,7 @@ export interface SendHTML {
 export interface SendLocationSharingRequest {
   sendLocationSharingRequest: (chatID: string, message: string) => Promise<void>;
 }
+
+export interface GetTimezone {
+  getTimezone: (userID: string) => Promise<Timezone | null>;
+}

@@ -1,8 +1,4 @@
-import type { SendText, Timezone } from "../operations";
-
-export interface GetTimezone {
-  getTimezone: (userID: string) => Promise<Timezone | null>;
-}
+import type { SendText, GetTimezone } from "../operations";
 
 export class GetTimezoneOperation {
   repo: GetTimezone;

@@ -1,7 +1,6 @@
 import type { DeleteTimezone } from "../../app/operations/unset_timezone_operation";
-import type { GetTimezone } from "../../app/operations/get_timezone_operation";
 import type { SaveTimezone } from "../../app/operations/save_timezone_operation";
-import type { Timezone } from "../../app/operations";
+import type { Timezone, GetTimezone } from "../../app/operations";
 
 import { env } from "cloudflare:workers";
 
