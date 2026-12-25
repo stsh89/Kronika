@@ -1,4 +1,5 @@
-import type { SendText } from "../app/operations/get_timezone_operation";
+import type { SendText } from "../../app/operations";
+
 import { env } from "cloudflare:workers";
 
 export class Chat implements SendText {

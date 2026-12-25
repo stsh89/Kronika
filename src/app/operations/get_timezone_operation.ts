@@ -1,13 +1,11 @@
+import type { SendText } from "../operations";
+
 export interface Timezone {
   id: string;
 }
 
 export interface GetTimezone {
   getTimezone: (userID: string) => Promise<Timezone | null>;
-}
-
-export interface SendText {
-  sendText: (chatID: string, text: string) => Promise<void>;
 }
 
 export class GetTimezoneOperation {
