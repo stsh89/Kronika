@@ -17,10 +17,14 @@ export class Webhook {
     await command.execute();
   }
 
-  static async fromRequest(request: Request): Promise<Webhook> {
+  static async fromRequest(request: Request): Promise<Webhook | null> {
     authenticateRequest(request.headers);
 
     const payload = await request.json<WebhookPayload>();
+
+    if (!payload.message || !payload.message.from) {
+      return null;
+    }
 
     return new Webhook(payload);
   }

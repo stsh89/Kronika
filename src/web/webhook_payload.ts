@@ -1,11 +1,11 @@
 export interface WebhookPayload {
-  message: Message;
+  message?: Message;
 }
 
 interface Message {
-  from: User;
+  from?: User;
   chat: Chat;
-  text: string;
+  text?: string;
   location?: Location;
 }
 

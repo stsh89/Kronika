@@ -1,22 +1,27 @@
 import { DateTime } from "luxon";
 
 import type { WebhookPayload } from "./webhook_payload";
+import type { TimezoneInput } from "../app/operations/save_timezone_operation";
+
 import { ConvertTimeOperation } from "../app/operations/convert_time_operation";
 import { GetTimezoneOperation } from "../app/operations/get_timezone_operation";
 import { SaveTimezoneOperation } from "../app/operations/save_timezone_operation";
 import { UnsetTimezoneOperation } from "../app/operations/unset_timezone_operation";
 import { Chat } from "./clients/chat";
 import { Repo } from "./clients/repo";
+import { Geo } from "./clients/geo";
 
 export class WebhookCommand {
   private command: Command;
   private repo: Repo;
   private chat: Chat;
+  private geo: Geo;
 
   constructor(payload: WebhookPayload) {
     this.command = command(payload);
     this.repo = new Repo();
     this.chat = new Chat();
+    this.geo = new Geo();
   }
 
   async execute(): Promise<void> {
@@ -53,13 +58,14 @@ export class WebhookCommand {
         const operation = new SaveTimezoneOperation({
           repo: this.repo,
           chat: this.chat,
+          geo: this.geo,
         });
 
         await operation.execute({
           userID: this.command.userID,
           chatID: this.command.chatID,
           chatType: this.command.chatType,
-          timezoneID: this.command.timezoneID,
+          input: this.command.input,
         });
 
         break;
@@ -95,7 +101,7 @@ type Command =
       chatID: string;
       userID: string;
       chatType: string;
-      timezoneID?: string;
+      input: TimezoneInput;
     }
   | {
       type: "ConvertTimeCommand";
@@ -107,6 +113,28 @@ type Command =
   | { type: "UnknownCommand" };
 
 function command(payload: WebhookPayload): Command {
+  if (!payload.message) {
+    return { type: "UnknownCommand" };
+  }
+
+  if (!payload.message.from) {
+    return { type: "UnknownCommand" };
+  }
+
+  if (payload.message.location) {
+    return {
+      type: "SetTimezoneCommand",
+      chatID: payload.message.chat.id,
+      userID: payload.message.from.id,
+      chatType: payload.message.chat.type,
+      input: {
+        type: "Location",
+        latitude: payload.message.location.latitude,
+        longitude: payload.message.location.longitude,
+      },
+    };
+  }
+
   if (!payload.message.text) {
     return { type: "UnknownCommand" };
   }
@@ -135,7 +163,7 @@ function command(payload: WebhookPayload): Command {
       chatID: payload.message.chat.id,
       userID: payload.message.from.id,
       chatType: payload.message.chat.type,
-      timezoneID: text.split(/\s+/)[1],
+      input: { type: "TimezoneID", timezoneID: text.split(/\s+/)[1] },
     };
   }
 
