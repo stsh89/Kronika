@@ -1,9 +1,0 @@
-git:
-  name: ''
-  email: ''
-github:
-  token: ''
-  user: ''
-machine:
-  memory: 4096
-  cpus: 2

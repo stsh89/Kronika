@@ -1,8 +1,18 @@
-[language-server.ruby-lsp]
-command = "bundle"
-args = ["exec", "ruby-lsp"]
+[language-server.tsc]
+command = "npx"
+args = ["tsc", "--lsp", "--stdio"]
+
+[language-server.tsc.config]
+format.enabled = false
+inlayHints.enumMemberValues.enabled = true
+inlayHints.functionLikeReturnTypes.enabled = true
+inlayHints.parameterTypes.enabled = true
+inlayHints.parameterNames.enabled = "all"
+inlayHints.propertyDeclarationTypes.enabled = true
+inlayHints.variableTypes.enabled = true
 
 [[language]]
-name = "ruby"
-language-servers = ["ruby-lsp"]
+name = "typescript"
+language-servers = ["tsc"]
+formatter = { command = "npx", args = ["vp", "fmt", "--stdin-filepath", "%{buffer_name}"] }
 auto-format = true
