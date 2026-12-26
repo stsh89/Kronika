@@ -2,8 +2,8 @@ import type { SendHTML, GetTimezone } from "../operations";
 import { DateTime } from "luxon";
 
 export class ConvertTimeOperation {
-  repo: GetTimezone;
-  chat: SendHTML;
+  private repo: GetTimezone;
+  private chat: SendHTML;
 
   constructor({ repo, chat }: { repo: GetTimezone; chat: SendHTML }) {
     this.repo = repo;

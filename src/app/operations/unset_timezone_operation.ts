@@ -5,8 +5,8 @@ export interface DeleteTimezone {
 }
 
 export class UnsetTimezoneOperation {
-  repo: DeleteTimezone;
-  chat: SendText;
+  private repo: DeleteTimezone;
+  private chat: SendText;
 
   constructor({ repo, chat }: { repo: DeleteTimezone; chat: SendText }) {
     this.repo = repo;

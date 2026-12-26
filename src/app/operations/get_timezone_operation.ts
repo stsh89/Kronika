@@ -1,8 +1,8 @@
 import type { SendText, GetTimezone } from "../operations";
 
 export class GetTimezoneOperation {
-  repo: GetTimezone;
-  chat: SendText;
+  private repo: GetTimezone;
+  private chat: SendText;
 
   constructor({ repo, chat }: { repo: GetTimezone; chat: SendText }) {
     this.repo = repo;
