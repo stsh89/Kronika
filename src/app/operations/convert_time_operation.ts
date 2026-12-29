@@ -1,5 +1,4 @@
 import type { SendHTML, GetTimezone } from "../operations";
-import { DateTime } from "luxon";
 
 export class ConvertTimeOperation {
   private repo: GetTimezone;
@@ -27,15 +26,22 @@ export class ConvertTimeOperation {
       return;
     }
 
-    const now = DateTime.local({ zone: timezone.id });
-    const time = DateTime.fromObject(
-      { year: now.year, month: now.month, day: now.day, hour, minute: minutes },
-      { zone: timezone.id },
-    );
+    const now = Temporal.Now.zonedDateTimeISO(timezone.id);
+    const time = Temporal.ZonedDateTime.from({
+      year: now.year,
+      month: now.month,
+      day: now.day,
+      hour,
+      minute: minutes,
+      timeZone: timezone.id,
+    });
+
+    const unix = time.epochMilliseconds / 1000;
+    const label = time.toPlainTime().toString({ smallestUnit: "minute" });
 
     await this.chat.sendHTML(
       chatID,
-      `<tg-time unix="${time.toUnixInteger()}" format="t">--</tg-time> Local time\n${time.toFormat("HH:mm")} ${time.zoneName}`,
+      `<tg-time unix="${unix}" format="t">--</tg-time> Local time\n${label} ${time.timeZoneId}`,
     );
   }
 }

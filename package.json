@@ -12,14 +12,12 @@
     "typecheck": "cf workers types && vp check --no-fmt --no-lint"
   },
   "dependencies": {
-    "@vvo/tzdb": "latest",
-    "luxon": "latest"
+    "@vvo/tzdb": "latest"
   },
   "devDependencies": {
     "@cloudflare/oxlint-config": "0.3.0",
     "@cloudflare/vite-plugin": "^2.0.0",
     "@cloudflare/vitest-plugin": "^1.8.3",
-    "@types/luxon": "latest",
     "cf": "^1.2.0",
     "typescript": "^7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",

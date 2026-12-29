@@ -1,5 +1,3 @@
-import { DateTime } from "luxon";
-
 import type { WebhookPayload } from "./webhook_payload";
 import type { TimezoneInput } from "../app/operations/save_timezone_operation";
 
@@ -172,7 +170,7 @@ function command(payload: WebhookPayload): Command {
   if (time_match) {
     const time = tryParseTime(time_match[1]);
 
-    if (!time.isValid) {
+    if (!time) {
       return { type: "UnknownCommand" };
     }
 
@@ -188,6 +186,10 @@ function command(payload: WebhookPayload): Command {
   return { type: "UnknownCommand" };
 }
 
-function tryParseTime(time_str: string): DateTime {
-  return DateTime.fromISO(time_str.padStart(5, "0"));
+function tryParseTime(time_str: string): Temporal.PlainTime | null {
+  try {
+    return Temporal.PlainTime.from(time_str.padStart(5, "0"));
+  } catch {
+    return null;
+  }
 }
